@@ -876,6 +876,50 @@ window.getCurrentLocation = getCurrentLocation;
 
 
 // ======================================================
+// PATIENT READINESS KIT DEMO
+// ======================================================
+
+function captureReadinessReadings(event) {
+
+    event.preventDefault();
+
+    const temperature = Number(
+        document.getElementById("readinessTemperature").value
+    );
+    const spo2 = Number(
+        document.getElementById("readinessSpo2").value
+    );
+    const heartRate = Number(
+        document.getElementById("readinessHeartRate").value
+    );
+
+    const validReadings =
+        Number.isFinite(temperature) && temperature >= 25 && temperature <= 45 &&
+        Number.isInteger(spo2) && spo2 >= 0 && spo2 <= 100 &&
+        Number.isInteger(heartRate) && heartRate >= 0 && heartRate <= 250;
+
+    if (!validReadings) {
+        alert("Enter a temperature from 25 to 45 °C, SpO₂ from 0 to 100%, and heart rate from 0 to 250 bpm.");
+        return;
+    }
+
+    const resultBox = document.getElementById("readinessResult");
+    resultBox.innerHTML = `
+        <h3>Demo readings captured</h3>
+        <ul class="readiness-values">
+            <li><strong>Temperature:</strong> ${temperature.toFixed(1)} °C</li>
+            <li><strong>SpO₂:</strong> ${spo2}%</li>
+            <li><strong>Heart rate:</strong> ${heartRate} bpm</li>
+        </ul>
+        <p>These readings are displayed for demonstration and have not been clinically assessed.</p>
+    `;
+    resultBox.classList.remove("hidden");
+}
+
+window.captureReadinessReadings = captureReadinessReadings;
+
+
+// ======================================================
 // FIND MEDICAL ASSISTANCE
 // ======================================================
 

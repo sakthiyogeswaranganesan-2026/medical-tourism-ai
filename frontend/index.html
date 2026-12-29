@@ -459,6 +459,92 @@
 
 
             <!-- =================================================
+                 PATIENT READINESS KIT DEMO
+            ================================================== -->
+
+            <section class="medical-card readiness-card" aria-labelledby="readinessTitle">
+
+                <h2 id="readinessTitle">
+                    3. Patient Readiness Kit
+                </h2>
+
+                <p class="small-text">
+                    Enter sample readings from the kit to include them in a demo summary.
+                    This prototype does not connect to physical sensors.
+                </p>
+
+                <form id="readinessForm" onsubmit="captureReadinessReadings(event)">
+
+                    <div class="readiness-fields">
+
+                        <div>
+                            <label for="readinessTemperature">
+                                Temperature (°C)
+                            </label>
+                            <input
+                                type="number"
+                                id="readinessTemperature"
+                                min="25"
+                                max="45"
+                                step="0.1"
+                                placeholder="e.g. 36.8"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="readinessSpo2">
+                                SpO₂ (%)
+                            </label>
+                            <input
+                                type="number"
+                                id="readinessSpo2"
+                                min="0"
+                                max="100"
+                                step="1"
+                                placeholder="e.g. 98"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="readinessHeartRate">
+                                Heart rate (bpm)
+                            </label>
+                            <input
+                                type="number"
+                                id="readinessHeartRate"
+                                min="0"
+                                max="250"
+                                step="1"
+                                placeholder="e.g. 72"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="readiness-button">
+                        Review Demo Readings
+                    </button>
+
+                </form>
+
+                <div
+                    id="readinessResult"
+                    class="readiness-result hidden"
+                    aria-live="polite"
+                ></div>
+
+                <p class="readiness-note">
+                    Demo only: readings are not stored or sent to a hospital. This tool does not
+                    assess medical readiness; ask a qualified clinician to interpret measurements.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
                  FIND MEDICAL ASSISTANCE
             ================================================== -->
 

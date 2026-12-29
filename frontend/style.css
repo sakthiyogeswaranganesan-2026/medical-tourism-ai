@@ -582,6 +582,62 @@ select:focus {
 
 
 /* =====================================================
+   PATIENT READINESS KIT DEMO
+===================================================== */
+
+.readiness-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.readiness-fields label {
+    margin-top: 0;
+}
+
+.readiness-button {
+    margin-top: 20px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #0b8f87;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.readiness-button:hover {
+    background: #08736d;
+}
+
+.readiness-result {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #e8f7f5;
+}
+
+.readiness-result h3 {
+    margin-bottom: 10px;
+    color: #0b7370;
+}
+
+.readiness-values {
+    margin: 0 0 10px;
+    padding-left: 20px;
+    line-height: 1.7;
+}
+
+.readiness-note {
+    margin: 16px 0 0;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
    LOCATION BUTTON
 ===================================================== */
 
@@ -804,6 +860,11 @@ button {
 
     .medical-card h2 {
         font-size: 18px;
+    }
+
+    .readiness-fields {
+        grid-template-columns: 1fr;
+        gap: 8px;
     }
 }
 

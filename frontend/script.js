@@ -1319,7 +1319,33 @@ function displayHospitalResults(
 // INITIAL PAGE
 // ======================================================
 
-showLanding();
+function restoreMedicalAISession() {
+
+    const email = localStorage.getItem("medicalAI_currentUser");
+
+    if (!email) {
+        showLanding();
+        return;
+    }
+
+    const savedAccount = localStorage.getItem("medicalAI_" + email);
+
+    if (!savedAccount) {
+        localStorage.removeItem("medicalAI_currentUser");
+        showLanding();
+        return;
+    }
+
+    try {
+        JSON.parse(savedAccount);
+        openMedicalAI();
+    } catch (error) {
+        localStorage.removeItem("medicalAI_currentUser");
+        showLanding();
+    }
+}
+
+restoreMedicalAISession();
 
 
 // ======================================================
